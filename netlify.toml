@@ -1,3 +1,9 @@
 [build]
   publish = "."
   command = "echo sitio estatico"
+
+# El sitio oficial es volumenpropio.com (GitHub Pages). La copia de Netlify no se indexa.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
