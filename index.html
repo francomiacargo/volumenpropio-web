@@ -381,7 +381,7 @@ const LINES=[['llaveros','Llaveros personalizados','Con nombre, logo o forma de 
 const $=id=>document.getElementById(id);
 const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina, baño y hogar',GO]];
 const ALL=CAT.flatMap(([c,arr])=>arr.map(([f,t,ref,w])=>({f,t,ref,w,c,d:(DESC[f]||[])[0],m:(DESC[f]||[])[1]})));
-let cur='Todos',shown=8;const PAGE=8;
+let cur='Todos',shown=12;const PAGE=12;
 const drawCards=()=>{const all=ALL.filter(x=>cur=='Todos'||x.c==cur),v=all.slice(0,shown);
  $('cards').innerHTML=v.map(x=>`<figure class="card${x.w?' wide':''}"><img src="img/${x.f}.jpg" alt="${x.t}" loading="lazy"><figcaption><small>${x.c}${x.ref?' · foto de referencia':''}</small><b>${x.t}</b>${x.d?`<p>${x.d}</p>`:''}${x.m?`<em>${x.m}</em>`:''}</figcaption></figure>`).join('');
  $('count').innerHTML=v.length<all.length?`Mostrando <b>${v.length}</b> de ${all.length} modelos`:`<b>${all.length}</b> modelos`;
