@@ -124,8 +124,9 @@ textarea{min-height:80px;resize:vertical}
 .chips button{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid #fff;outline:1.5px solid #cfd4d9;cursor:pointer;transition:outline-color .18s,transform .18s}
 .chips button:hover{outline:2.5px solid #163a8c;transform:translateY(-2px)}
 .chips button[aria-pressed=true]{outline:2.5px solid #17222b}
-.chips button[aria-pressed=true]::after{content:"✓";display:grid;place-items:center;width:100%;height:100%;font:700 15px Inter,sans-serif;color:#fff;text-shadow:0 0 3px #000}
+.chips button[aria-pressed=true]::after{content:"✓";display:grid;place-items:center;width:100%;height:100%;font:700 15px Inter,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
 .selc{font-size:13px;color:var(--mute);margin-top:6px}
+.selc.warn{color:#b3261e;font-weight:600}
 .out{background:#fff;border:1px dashed #cfd4d9;border-radius:4px;padding:12px 14px;font-size:14px;white-space:pre-wrap;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #ok{font-size:14px;font-weight:600}
@@ -238,7 +239,7 @@ footer a:hover{color:#fff}
     <label>Cantidad<select id="qty"><option>1</option><option>10</option><option>25</option><option>50</option><option>100</option><option>200</option><option>Más de 200</option></select></label>
     <label>Tu nombre o negocio<input id="who" autocomplete="organization" placeholder="Ej.: Farmacia Central"></label>
    </div>
-   <div><span style="font-weight:600;font-size:14px">Colores</span><div class="chips" id="chips"></div><div class="selc" id="selc">Elegiste: Blanco, Negro</div></div>
+   <div><span style="font-weight:600;font-size:14px">Colores (hasta 4)</span><div class="chips" id="chips"></div><div class="selc" id="selc">Elegiste (2/4): Blanco, Negro</div></div>
    <label>Idea, texto o medidas en cm<textarea id="idea" placeholder="Ej.: cajón de 45 × 50 cm, 9 cm de alto libre, para 6 tapas"></textarea></label>
    <div class="out" id="out" aria-live="polite"></div>
    <div class="acts">
@@ -354,7 +355,7 @@ const msg=()=>{const a=['Hola Volumen Propio, quiero pedir un presupuesto.',`Lí
 const upd=()=>{const m=msg();$('out').textContent=m;$('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`;$('ok').textContent=''};
 $('svc').addEventListener('change',()=>{fillProd();upd()});
 ['prod','qty','who','idea'].forEach(i=>$(i).addEventListener('input',upd));
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.c;sel.has(n)?sel.delete(n):sel.add(n);b.setAttribute('aria-pressed',sel.has(n));$('selc').textContent=sel.size?'Elegiste: '+[...sel].join(', '):'Tocá los colores que quieras.';upd()});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.c;if(!sel.has(n)&&sel.size>=4){$('selc').textContent='Máximo 4 colores por pieza. Sacá uno para elegir otro.';$('selc').classList.add('warn');return}sel.has(n)?sel.delete(n):sel.add(n);b.setAttribute('aria-pressed',sel.has(n));$('selc').classList.remove('warn');$('selc').textContent=sel.size?'Elegiste ('+sel.size+'/4): '+[...sel].join(', '):'Elegí hasta 4 colores.';upd()});
 document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$('svc').value=a.dataset.s;fillProd();upd()}));
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('ok').textContent='Mensaje copiado'}catch(e){$('ok').textContent='No se pudo copiar: seleccioná el texto de arriba'}});
