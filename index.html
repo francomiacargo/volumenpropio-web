@@ -339,13 +339,13 @@ const O=[
 ];
 
 const GL=[
- ['f_llaveros_wide','Colección de llaveros temáticos',0,1],['f_odonto_wide','Llaveros para odontólogos',0,1],['f_personajes_wide','Llaveros de personajes',0,1],['f_profesiones_wide','Llaveros por profesión',0,1],['f_profesiones2_wide','Más llaveros por profesión',0,1]];
+ ['f_llaveros_wide','Colección de llaveros temáticos',0,1],['f_odonto_wide','Llaveros para odontólogos',0,1],['f_personajes_wide','Llaveros de personajes',0,1],['f_profesiones_wide','Llaveros por profesión',0,1,'Llaveros por profesión'],['f_profesiones2_wide','Más llaveros por profesión',0,1,'Llaveros por profesión']];
 const GC=[
  ['f_corp_wide','Llaveros con identidad corporativa',0,1],['f_trofeos_wide','Trofeos y premios con tu marca',0,1],['f_logos3d_wide','Logos 3D y letras corpóreas',0,1],['f_merch_wide','Merchandising y papelería de escritorio',0,1],['f_carteles_wide','Carteles corporativos',0,1],['f_mascota_wide','Mascota corporativa',0,1]];
 const GO=[
- ['f_ganchos_wide','Ganchos organizadores',0,1],['f_escritorio_wide','Organizador de escritorio',0,1],['f_cocina_wide','Organizador de cocina',0,1],['f_platos_wide','Organizador de platos',0,1],['f_tupper_wide','Organizador de tuppers',0,1],['f_estante_wide','Estantes organizadores',0,1],['f_especias_wide','Organizador de condimentos',0,1],['f_tapas_wide','Organizador de tapas de ollas',0,1],['f_bacha_wide','Organizador de bacha',0,1],['f_portaplatos_wide','Portaplatos',0,1],['f_ducha_wide','Organizador de ducha',0,1],['f_bano_wide','Organizador de baño',0,1],['f_bano2_wide','Organizador de baño redondo',0,1],['f_cepillos_wide','Organizador de cepillos de dientes',0,1],['f_rollos_wide','Caja para rollos de papel',0,1]];
+ ['f_ganchos_wide','Ganchos organizadores',0,1],['f_escritorio_wide','Organizador de escritorio',0,1],['f_cocina_wide','Organizador de cocina',0,1],['f_platos_wide','Organizador de platos',0,1,'Organizador de platos'],['f_tupper_wide','Organizador de tuppers',0,1],['f_estante_wide','Estantes organizadores',0,1],['f_especias_wide','Organizador de condimentos',0,1],['f_tapas_wide','Organizador de tapas de ollas',0,1],['f_bacha_wide','Organizador de bacha',0,1],['f_portaplatos_wide','Portaplatos',0,1,'Organizador de platos'],['f_ducha_wide','Organizador de ducha',0,1],['f_bano_wide','Organizador de baño',0,1,'Organizador de baño'],['f_bano2_wide','Organizador de baño redondo',0,1,'Organizador de baño'],['f_cepillos_wide','Organizador de cepillos de dientes',0,1],['f_rollos_wide','Caja para rollos de papel',0,1]];
 const GE=[
- ['f_eventos_wide','Letras, nombres y carteles para eventos',0,1],['f_torneo_wide','Trofeos para torneos',0,1],['f_trofeos2_wide','Trofeos de diseño a pedido',0,1]];
+ ['f_eventos_wide','Letras, nombres y carteles para eventos',0,1],['f_torneo_wide','Trofeos para torneos',0,1,'Trofeos'],['f_trofeos2_wide','Trofeos de diseño a pedido',0,1,'Trofeos']];
 const LINES=[['llaveros','Llaveros personalizados','Con nombre, logo o forma de tu rubro.',GL,'f_llaveros_sq'],['corporativo','Identidad corporativa','Llaveros con tu marca, carteles QR y logos de mesa.',GC,'f_corp_sq'],['hogar','Organizadores de cocina y hogar','Ganchos, separadores y organizadores a medida.',GO,'f_ganchos_sq']];
 const $=id=>document.getElementById(id);
 const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina y hogar',GO]];
@@ -372,7 +372,7 @@ $('svc').innerHTML=FL.map(l=>`<option>${l[1]}</option>`).join('');
 const sel=new Set(['Blanco','Negro']);
 $('chips').innerHTML=COL.map(([n,c])=>`<button type="button" data-c="${n}" title="${n}" aria-label="${n}" aria-pressed="${sel.has(n)}" style="background:${c}"></button>`).join('');
 $('wtxt').textContent=PHONE_TXT;
-const fillProd=()=>{const l=FL.find(l=>l[1]==$('svc').value);$('prod').innerHTML=l[3].map(p=>`<option>${p[1]}</option>`).join('')+'<option>Otro / a definir</option>'};
+const fillProd=()=>{const l=FL.find(l=>l[1]==$('svc').value);$('prod').innerHTML=[...new Set(l[3].map(p=>p[4]||p[1]))].map(n=>`<option>${n}</option>`).join('')+'<option>Otro / a definir</option>'};
 const ref=(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `VP-${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`})();
 const v=i=>$(i).value.trim();
 const msg=()=>{const a=[`Hola Volumen Propio, quiero pedir un presupuesto. (Ref. ${ref})`,'','*PEDIDO*',`Línea: ${v('svc')}`,`Producto: ${v('prod')}`,`Cantidad: ${v('qty')}`,`Tamaño: ${v('size')}`,'','*DISEÑO*',`Personalización: ${v('pers')}`];
