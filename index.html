@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Volumen Propio</title>
-<meta name="claude:search" content="Sitio web de Volumen Propio, un estudio de impresión 3D con tres líneas: llaveros personalizados, identidad corporativa (trofeos, logos de mesa, carteles QR, atriles de reseñas, portatarjetas) y organizadores de cocina y hogar a medida. Galería con filtros por línea y tarjetas de productos ilustrados sobre fondo blanco, packs por cantidad y un formulario que arma el pedido para mandar por WhatsApp. Estilo de landing page minimalista de tienda o estudio.">
+<meta name="claude:search" content="Sitio web de Volumen Propio, un estudio de impresión 3D con tres líneas: llaveros personalizados, identidad corporativa (trofeos, logos de mesa, carteles QR, atriles de reseñas, portatarjetas) y organizadores de cocina, baño y hogar a medida. Galería con filtros por línea y tarjetas de productos ilustrados sobre fondo blanco, packs por cantidad y un formulario que arma el pedido para mandar por WhatsApp. Estilo de landing page minimalista de tienda o estudio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -204,10 +204,10 @@ footer a:hover{color:#fff}
    <a class="btn" href="#presupuesto" data-s="Identidad corporativa">Pedir piezas con mi logo</a>
   </div>
   <div id="hogar">
-   <h3>Organizadores de cocina y hogar</h3>
+   <h3>Organizadores de cocina, baño y hogar</h3>
    <p>Hechos a la medida de tu cajón o alacena. Pasanos ancho, profundidad y alto libre en cm, y qué querés guardar.</p>
    <p>Lo que carga peso o va cerca de la bacha se hace en un material más firme y resistente al agua y al calor.</p>
-   <a class="btn" href="#presupuesto" data-s="Organizadores de cocina y hogar">Pedir un organizador</a>
+   <a class="btn" href="#presupuesto" data-s="Organizadores de cocina, baño y hogar">Pedir un organizador</a>
   </div>
  </div>
 </section>
@@ -284,7 +284,7 @@ footer a:hover{color:#fff}
    <h3>Productos</h3>
    <a href="#llaveros">Llaveros personalizados</a>
    <a href="#corporativo">Identidad corporativa</a>
-   <a href="#hogar">Cocina y hogar</a>
+   <a href="#hogar">Cocina, baño y hogar</a>
   </div>
   <div>
    <h3>Contacto</h3>
@@ -346,9 +346,9 @@ const GO=[
  ['f_ganchos_wide','Ganchos organizadores',0,1],['f_escritorio_wide','Organizador de escritorio',0,1],['f_cocina_wide','Organizador de cocina',0,1],['f_platos_wide','Organizador de platos',0,1,'Organizador de platos'],['f_tupper_wide','Organizador de tuppers',0,1],['f_estante_wide','Estantes organizadores',0,1],['f_especias_wide','Organizador de condimentos',0,1],['f_tapas_wide','Organizador de tapas de ollas',0,1],['f_bacha_wide','Organizador de bacha',0,1],['f_portaplatos_wide','Portaplatos',0,1,'Organizador de platos'],['f_ducha_wide','Organizador de ducha',0,1],['f_bano_wide','Organizador de baño',0,1,'Organizador de baño'],['f_bano2_wide','Organizador de baño redondo',0,1,'Organizador de baño'],['f_cepillos_wide','Organizador de cepillos de dientes',0,1],['f_rollos_wide','Caja para rollos de papel',0,1]];
 const GE=[
  ['f_eventos_wide','Letras, nombres y carteles para eventos',0,1],['f_torneo_wide','Trofeos para torneos',0,1,'Trofeos'],['f_trofeos2_wide','Trofeos de diseño a pedido',0,1,'Trofeos']];
-const LINES=[['llaveros','Llaveros personalizados','Con nombre, logo o forma de tu rubro.',GL,'f_llaveros_sq'],['corporativo','Identidad corporativa','Llaveros con tu marca, carteles QR y logos de mesa.',GC,'f_corp_sq'],['hogar','Organizadores de cocina y hogar','Ganchos, separadores y organizadores a medida.',GO,'f_ganchos_sq']];
+const LINES=[['llaveros','Llaveros personalizados','Con nombre, logo o forma de tu rubro.',GL,'f_llaveros_sq'],['corporativo','Identidad corporativa','Llaveros con tu marca, carteles QR y logos de mesa.',GC,'f_corp_sq'],['hogar','Organizadores de cocina, baño y hogar','Ganchos, separadores y organizadores a medida.',GO,'f_ganchos_sq']];
 const $=id=>document.getElementById(id);
-const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina y hogar',GO]];
+const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina, baño y hogar',GO]];
 const ALL=CAT.flatMap(([c,arr])=>arr.map(([f,t,ref,w])=>({f,t,ref,w,c})));
 let cur='Todos';
 const drawCards=()=>{const v=ALL.filter(x=>cur=='Todos'||x.c==cur);
@@ -358,7 +358,7 @@ const drawCards=()=>{const v=ALL.filter(x=>cur=='Todos'||x.c==cur);
 $('filters').innerHTML=['Todos',...CAT.map(c=>c[0])].map(f=>`<button type="button" data-f="${f}">${f}</button>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.f;drawCards()}});
 drawCards();
-$('cats').innerHTML=LINES.map(([id,t,d,arr,img],k)=>`<a href="#galeria" data-k="${['Llaveros','Identidad corporativa','Cocina y hogar'][k]}"><img src="img/${img}.jpg" alt="" width="600" height="800"><h3>${t}</h3><p>${d}</p><span>Ver ${t.toLowerCase()}</span></a>`).join('');
+$('cats').innerHTML=LINES.map(([id,t,d,arr,img],k)=>`<a href="#galeria" data-k="${['Llaveros','Identidad corporativa','Cocina, baño y hogar'][k]}"><img src="img/${img}.jpg" alt="" width="600" height="800"><h3>${t}</h3><p>${d}</p><span>Ver ${t.toLowerCase()}</span></a>`).join('');
 document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.k;drawCards()}));
 
 const S=[['Nos mandás tu idea','Logo, nombre, medidas en cm o una foto de referencia, más la cantidad y los colores.'],['Vista previa y precio','Te mostramos cómo queda la pieza con medidas y colores, junto con el presupuesto.'],['Aprobás y señás','Con tu ok arrancamos. En packs grandes podemos imprimir una muestra primero.'],['Imprimimos y entregamos','Retiro o envío a todo el país, embalado y listo para usar o regalar.']];
