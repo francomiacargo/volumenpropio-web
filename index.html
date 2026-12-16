@@ -127,6 +127,9 @@ textarea{min-height:80px;resize:vertical}
 .chips button[aria-pressed=true]::after{content:"✓";display:grid;place-items:center;width:100%;height:100%;font:700 15px Inter,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 4px #000}
 .selc{font-size:13px;color:var(--mute);margin-top:6px}
 .selc.warn{color:#b3261e;font-weight:600}
+.stp{font:700 15px Outfit,sans-serif;color:var(--ink);margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.stp:first-child{border-top:0;padding-top:0;margin-top:0}
+#ok.warn{color:#b3261e;font-weight:600}
 .out{background:#fff;border:1px dashed #cfd4d9;border-radius:4px;padding:12px 14px;font-size:14px;white-space:pre-wrap;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #ok{font-size:14px;font-weight:600}
@@ -161,7 +164,7 @@ footer a:hover{color:#fff}
    <a href="#proceso">Cómo trabajamos</a>
    <a href="#presupuesto">Contacto</a>
   </div>
-  <a class="btn" href="https://wa.me/5491156449265?text=Hola%20Volumen%20Propio%2C%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">Pedir presupuesto</a>
+  <a class="btn" href="#presupuesto">Pedir presupuesto</a>
  </div>
 </nav>
 
@@ -231,19 +234,39 @@ footer a:hover{color:#fff}
    <p style="margin-top:4px">Email: <a href="mailto:info@volumenpropio.com" style="color:var(--acc)">info@volumenpropio.com</a></p>
   </div>
   <form id="f">
+   <div class="stp">1. ¿Qué necesitás?</div>
    <div class="row">
     <label>Línea<select id="svc"></select></label>
     <label>Producto<select id="prod"></select></label>
    </div>
    <div class="row">
-    <label>Cantidad<select id="qty"><option>1</option><option>10</option><option>25</option><option>50</option><option>100</option><option>200</option><option>Más de 200</option></select></label>
-    <label>Tu nombre o negocio<input id="who" autocomplete="organization" placeholder="Ej.: Farmacia Central"></label>
+    <label>Cantidad<select id="qty"><option>1</option><option>2 a 9</option><option>10</option><option>25</option><option>50</option><option>100</option><option>200</option><option>Más de 200</option></select></label>
+    <label>Tamaño<select id="size"><option>Como el de la foto</option><option>Chico (hasta 5 cm)</option><option>Mediano (5 a 15 cm)</option><option>Grande (15 a 30 cm)</option><option>A medida (lo indico abajo)</option></select></label>
    </div>
+   <div class="stp">2. Diseño</div>
+   <div class="row">
+    <label>Personalización<select id="pers"><option>Sin personalizar</option><option>Nombre o texto</option><option>Logo</option><option>Logo + texto</option><option>Diseño nuevo desde cero</option></select></label>
+    <label>Logo o imagen<select id="logo"><option>No hace falta</option><option>Lo tengo y lo mando por WhatsApp</option><option>No lo tengo, necesito que lo armen</option></select></label>
+   </div>
+   <label id="txtw">Texto a incluir<input id="txt" placeholder="Ej.: Sofía 15 · 12/03/2027"></label>
    <div><span style="font-weight:600;font-size:14px">Colores (hasta 4)</span><div class="chips" id="chips"></div><div class="selc" id="selc">Elegiste (2/4): Blanco, Negro</div></div>
-   <label>Idea, texto o medidas en cm<textarea id="idea" placeholder="Ej.: cajón de 45 × 50 cm, 9 cm de alto libre, para 6 tapas"></textarea></label>
+   <label>Detalle, idea o medidas en cm<textarea id="idea" placeholder="Ej.: cajón de 45 × 50 cm, 9 cm de alto libre, para 6 tapas"></textarea></label>
+   <div class="stp">3. Entrega y contacto</div>
+   <div class="row">
+    <label>¿Para cuándo?<select id="when"><option>Sin apuro</option><option>En 1 semana</option><option>En 2 semanas</option><option>En 1 mes</option><option>Tengo una fecha (la indico abajo)</option></select></label>
+    <label>Entrega<select id="ship"><option>Retiro en Buenos Aires</option><option>Envío a domicilio</option></select></label>
+   </div>
+   <div class="row">
+    <label>Tu nombre *<input id="who" autocomplete="name" placeholder="Ej.: Laura Gómez"></label>
+    <label>Empresa o negocio<input id="biz" autocomplete="organization" placeholder="Opcional"></label>
+   </div>
+   <div class="row">
+    <label>Localidad<input id="loc" placeholder="Ej.: Palermo, CABA"></label>
+    <label id="datew">Fecha límite<input id="date" type="date"></label>
+   </div>
    <div class="out" id="out" aria-live="polite"></div>
    <div class="acts">
-    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     <button class="btn" type="button" id="cp">Copiar mensaje</button>
     <span id="ok"></span>
    </div>
@@ -265,7 +288,7 @@ footer a:hover{color:#fff}
   </div>
   <div>
    <h3>Contacto</h3>
-   <a href="https://wa.me/5491156449265?text=Hola%20Volumen%20Propio%2C%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener">Pedir presupuesto</a>
+   <a href="#presupuesto">Pedir presupuesto</a>
    <a href="#proceso">Cómo trabajamos</a>
    <a href="https://wa.me/5491156449265">WhatsApp: +54 9 11 5644-9265</a>
    <span style="display:block;padding:4px 0">info@volumenpropio.com</span>
@@ -350,11 +373,20 @@ const sel=new Set(['Blanco','Negro']);
 $('chips').innerHTML=COL.map(([n,c])=>`<button type="button" data-c="${n}" title="${n}" aria-label="${n}" aria-pressed="${sel.has(n)}" style="background:${c}"></button>`).join('');
 $('wtxt').textContent=PHONE_TXT;
 const fillProd=()=>{const l=FL.find(l=>l[1]==$('svc').value);$('prod').innerHTML=l[3].map(p=>`<option>${p[1]}</option>`).join('')+'<option>Otro / a definir</option>'};
-const msg=()=>{const a=['Hola Volumen Propio, quiero pedir un presupuesto.',`Línea: ${$('svc').value}`,`Producto: ${$('prod').value}`,`Cantidad: ${$('qty').value}`,`Colores: ${[...sel].join(', ')||'a definir'}`];
- const w=$('who').value.trim(),i=$('idea').value.trim();if(w)a.push(`Nombre o negocio: ${w}`);if(i)a.push(`Detalle: ${i}`);return a.join('\n')};
+const ref=(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `VP-${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`})();
+const v=i=>$(i).value.trim();
+const msg=()=>{const a=[`Hola Volumen Propio, quiero pedir un presupuesto. (Ref. ${ref})`,'','*PEDIDO*',`Línea: ${v('svc')}`,`Producto: ${v('prod')}`,`Cantidad: ${v('qty')}`,`Tamaño: ${v('size')}`,'','*DISEÑO*',`Personalización: ${v('pers')}`];
+ if(v('pers')!='Sin personalizar'&&v('txt'))a.push(`Texto: ${v('txt')}`);
+ if(v('logo')!='No hace falta')a.push(`Logo: ${v('logo')}`);
+ a.push(`Colores: ${[...sel].join(', ')||'a definir'}`);if(v('idea'))a.push(`Detalle: ${v('idea')}`);
+ a.push('','*ENTREGA*',`Para cuándo: ${v('when')}`+(v('date')?` (fecha límite ${v('date').split('-').reverse().join('/')})`:''),`Entrega: ${v('ship')}`);if(v('loc'))a.push(`Localidad: ${v('loc')}`);
+ a.push('','*CONTACTO*',`Nombre: ${v('who')||'(completar)'}`);if(v('biz'))a.push(`Empresa: ${v('biz')}`);
+ return a.join('\n')};
 const upd=()=>{const m=msg();$('out').textContent=m;$('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`;$('ok').textContent=''};
 $('svc').addEventListener('change',()=>{fillProd();upd()});
-['prod','qty','who','idea'].forEach(i=>$(i).addEventListener('input',upd));
+['prod','qty','size','pers','logo','txt','idea','when','ship','who','biz','loc','date'].forEach(i=>{$(i).addEventListener('input',upd);$(i).addEventListener('change',upd)});
+const tog=()=>{$('txtw').style.display=v('pers')=='Sin personalizar'?'none':'';$('datew').style.display=v('when').startsWith('Tengo')?'':'none'};['pers','when'].forEach(i=>$(i).addEventListener('change',tog));tog();
+$('wa').addEventListener('click',e=>{if(!v('who')){e.preventDefault();$('ok').textContent='Completá tu nombre para enviar el pedido.';$('ok').classList.add('warn');$('who').focus()}else $('ok').classList.remove('warn')});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.c;if(!sel.has(n)&&sel.size>=4){$('selc').textContent='Máximo 4 colores por pieza. Sacá uno para elegir otro.';$('selc').classList.add('warn');return}sel.has(n)?sel.delete(n):sel.add(n);b.setAttribute('aria-pressed',sel.has(n));$('selc').classList.remove('warn');$('selc').textContent=sel.size?'Elegiste ('+sel.size+'/4): '+[...sel].join(', '):'Elegí hasta 4 colores.';upd()});
 document.querySelectorAll('[data-s]').forEach(a=>a.addEventListener('click',()=>{$('svc').value=a.dataset.s;fillProd();upd()}));
 $('f').addEventListener('submit',e=>e.preventDefault());
