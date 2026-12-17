@@ -402,7 +402,7 @@ const DESC={"f_deportes_wide":["Paletas de pádel, raquetas, pelotas, pesas y m�
 const LINES=[['llaveros','Llaveros personalizados','Con nombre, logo o forma de tu rubro.',GL,'f_deportes_sq'],['corporativo','Identidad corporativa','Llaveros con tu marca, carteles QR y logos de mesa.',GC,'f_corp_sq'],['hogar','Organizadores de cocina, baño y hogar','Ganchos, separadores y organizadores a medida.',GO,'f_ganchos_sq']];
 const $=id=>document.getElementById(id);
 const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina, baño y hogar',GO]];
-const AMB=new Set(["banoval", "toallas", "mampara", "cepillos", "cepelec", "cep4", "rollos", "escritorio", "cartelcomercial", "cartellogo", "cartelmarca", "cartelvp", "empresa", "corp", "tulogo", "profesiones2", "profesiones", "personajes", "odonto"]);
+const AMB=new Set(["banoval", "toallas", "mampara", "cepillos", "cepelec", "cep4", "rollos", "escritorio", "cartelcomercial", "cartellogo", "cartelmarca", "cartelvp", "empresa", "corp", "tulogo", "profesiones2", "profesiones", "personajes", "odonto", "nombres", "deportes", "eventos", "torneo", "trofeos2"]);
 const ALL=CAT.flatMap(([c,arr])=>arr.map(([f,t,ref,w])=>({f,t,ref,w,c,a:AMB.has(f.slice(2,-5)),d:(DESC[f]||[])[0],m:(DESC[f]||[])[1]})));
 let cur='Todos',shown=12;const PAGE=12;
 const drawCards=()=>{const all=ALL.filter(x=>cur=='Todos'||x.c==cur),v=all.slice(0,shown);
