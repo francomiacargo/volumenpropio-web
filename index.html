@@ -107,10 +107,10 @@ nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 .btn.ghost{background:#fff;color:#17222b;border-color:#17222b;box-shadow:none}.btn.ghost:hover{background:#163a8c;border-color:#163a8c;color:#fff}
 .filters button span{opacity:.6;margin-left:6px;font-size:12px}
 .count b{color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-flow:row dense}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/4;overscroll-behavior-x:contain}.sl::-webkit-scrollbar{display:none}
-.card .sl img{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}.card .sl img.w{object-fit:contain;object-position:center 12%;background:#f0f0f0}
-.car figcaption{pointer-events:none}.card.wide .sl{position:absolute;inset:0;aspect-ratio:auto}.card.wide .sl img{position:static;height:100%}.card.wide .sl img.w{object-position:center;background:#ecebe9}
+.sd{flex:0 0 100%;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}.card .sd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}.card .sd img.bg{filter:blur(22px) brightness(.9);transform:scale(1.15)}.card .sd img.fg{object-fit:contain}
+.car figcaption{pointer-events:none}.card.wide .sl{position:absolute;inset:0;aspect-ratio:auto}
 .car .ar{position:absolute;top:38%;width:36px;height:36px;margin-top:-18px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#17222b;font:600 20px/36px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transition:opacity .18s,background .18s}
 .car .ar:hover{background:#163a8c;color:#fff}.car .pv{left:10px}.car .nx{right:10px}
 @media(hover:hover){.car .ar{opacity:0}.car:hover .ar,.car .ar:focus-visible{opacity:1}}@media(hover:none){.car .ar{display:none}}
@@ -405,10 +405,8 @@ const CAT=[['Llaveros',GL],['Eventos',GE],['Identidad corporativa',GC],['Cocina,
 const AMB=new Set(["banoval", "toallas", "mampara", "cepillos", "cepelec", "cep4", "rollos", "escritorio", "cartelcomercial", "cartellogo", "cartelmarca", "cartelvp", "empresa", "corp", "tulogo", "profesiones2", "profesiones", "personajes", "odonto"]);
 const ALL=CAT.flatMap(([c,arr])=>arr.map(([f,t,ref,w])=>({f,t,ref,w,c,a:AMB.has(f.slice(2,-5)),d:(DESC[f]||[])[0],m:(DESC[f]||[])[1]})));
 let cur='Todos',shown=12;const PAGE=12;
-const drawCards=()=>{const q=ALL.filter(x=>cur=='Todos'||x.c==cur).map(x=>({...x})),all=[],st=new Set();
- while(q.length){const x=q.shift();all.push(x);if(x.a){const j=q.findIndex(y=>y.a);if(j>=0){all.push(q.splice(j,1)[0]);st.add(all.length-2)}else x.lone=1}}
- const n=st.has(shown-1)?shown+1:shown,v=all.slice(0,n);
- $('cards').innerHTML=v.map(x=>(x.a?`<figure class="card car${x.lone?' wide':''}"><div class="sl"><img class="${x.lone?'w':''}" src="img/${x.f.replace('_wide','_amb')}.jpg" alt="${x.t}" loading="lazy"><img class="${x.lone?'':'w'}" src="img/${x.f}.jpg" alt="${x.t}, foto de producto" loading="lazy"></div><button type="button" class="ar pv" aria-label="Foto anterior">‹</button><button type="button" class="ar nx" aria-label="Foto siguiente">›</button><div class="dots"><i class="on"></i><i></i></div>`:`<figure class="card${x.w?' wide':''}"><img src="img/${x.f}.jpg" alt="${x.t}" loading="lazy">`)+`<figcaption><small>${x.c}${x.ref?' · foto de referencia':''}</small><b>${x.t}</b>${x.d?`<p>${x.d}</p>`:''}${x.m?`<em>${x.m}</em>`:''}</figcaption></figure>`).join('');
+const drawCards=()=>{const all=ALL.filter(x=>cur=='Todos'||x.c==cur),v=all.slice(0,shown);
+ $('cards').innerHTML=v.map(x=>(x.a?`<figure class="card car wide"><div class="sl"><div class="sd"><img class="bg" src="img/${x.f.replace('_wide','_amb')}.jpg" alt="" loading="lazy"><img class="fg" src="img/${x.f.replace('_wide','_amb')}.jpg" alt="${x.t}" loading="lazy"></div><div class="sd"><img src="img/${x.f}.jpg" alt="${x.t}, foto de producto" loading="lazy"></div></div><button type="button" class="ar pv" aria-label="Foto anterior">‹</button><button type="button" class="ar nx" aria-label="Foto siguiente">›</button><div class="dots"><i class="on"></i><i></i></div>`:`<figure class="card${x.w?' wide':''}"><img src="img/${x.f}.jpg" alt="${x.t}" loading="lazy">`)+`<figcaption><small>${x.c}${x.ref?' · foto de referencia':''}</small><b>${x.t}</b>${x.d?`<p>${x.d}</p>`:''}${x.m?`<em>${x.m}</em>`:''}</figcaption></figure>`).join('');
  $('count').innerHTML=v.length<all.length?`Mostrando <b>${v.length}</b> de ${all.length} modelos`:`<b>${all.length}</b> modelos`;
  const rest=all.length-v.length;$('more').parentNode.hidden=rest<=0;$('more').textContent=`Ver ${Math.min(rest,PAGE)} modelos más`;
  $('filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==cur))};
@@ -416,7 +414,7 @@ $('filters').innerHTML=['Todos',...CAT.map(c=>c[0])].map(f=>`<button type="butto
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.f;shown=PAGE;drawCards()}});
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.ar');if(!b)return;const sl=b.parentNode.querySelector('.sl');sl.scrollBy({left:(b.classList.contains('nx')?1:-1)*sl.clientWidth,behavior:'smooth'})});
 $('cards').addEventListener('scroll',e=>{const sl=e.target;if(!sl.classList||!sl.classList.contains('sl'))return;const k=Math.round(sl.scrollLeft/sl.clientWidth);sl.parentNode.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i==k))},true);
-$('more').addEventListener('click',()=>{shown=$('cards').children.length+PAGE;drawCards()});
+$('more').addEventListener('click',()=>{shown+=PAGE;drawCards()});
 drawCards();
 $('cats').innerHTML=LINES.map(([id,t,d,arr,img],k)=>`<a href="#galeria" data-k="${['Llaveros','Identidad corporativa','Cocina, baño y hogar'][k]}"><img src="img/${img}.jpg" alt="" width="600" height="800"><h3>${t}</h3><p>${d}</p><span>Ver ${t.toLowerCase()}</span></a>`).join('');
 document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.k;shown=PAGE;drawCards()}));
